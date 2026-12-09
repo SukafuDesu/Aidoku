@@ -49,6 +49,10 @@ struct DownloadsView: View {
                 .padding(.vertical, 4)
             }
 
+            Section {
+                NavigationLink("Jellyfin Sync") { JellyfinSyncView() }
+            }
+
             ForEach(Settings.downloadSettings, id: \.key) { setting in
                 SettingView(setting: setting)
             }

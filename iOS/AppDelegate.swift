@@ -106,6 +106,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        JellyfinSync.shared.start()
         UserDefaults.standard.register(
             defaults: [
                 "Flag.isSideloaded": Self.isSideloaded, // for icloud sync setting
