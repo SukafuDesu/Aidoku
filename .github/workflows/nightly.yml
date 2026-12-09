@@ -24,6 +24,9 @@ jobs:
         run: |
           mkdir Payload
           cp -r build/Aidoku.xcarchive/Products/Applications/Aidoku.app Payload
+          # ad-hoc sign (no identity) so LiveContainer/SideStore can re-sign the binary
+          codesign --force --sign - --deep Payload/Aidoku.app
+          codesign -dv Payload/Aidoku.app 2>&1 | head -5
           zip -r Aidoku-iOS_nightly-${{ steps.commitinfo.outputs.sha_short }}.ipa Payload
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
